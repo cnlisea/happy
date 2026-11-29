@@ -265,9 +265,9 @@ Loop:
 			if msg == nil {
 				continue
 			}
-			h.MsgHandler(msg)
+			h.MsgHandler(msg, h.PanicLoop)
 		case <-h.delay.Done():
-			h.delay.Handler()
+			h.delay.Handler(h.PanicLoop)
 		case <-h.ctx.Done():
 			h.Finish(true, false, nil)
 		}

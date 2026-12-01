@@ -81,4 +81,4 @@ func (g *GameBase) DistanceLimit() int {
 	return 0
 }
 
-func (g *GameBase) Finish(disband bool, owner bool) {}
+func (g *GameBase) Finish(disband bool, owner bool, curRound, maxRound uint32) {}

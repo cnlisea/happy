@@ -32,7 +32,7 @@ type Game interface {
 	DisbandTs() time.Duration
 	IpLimit() bool
 	DistanceLimit() int
-	Finish(disband bool, begin bool)
+	Finish(disband bool, begin bool, round, maxRound uint32)
 }
 
 type GameDelay interface {

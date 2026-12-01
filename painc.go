@@ -12,7 +12,7 @@ var (
 	PanicGameEnd  = errors.New("game end")
 )
 
-func (h _Happy) PanicLoop(err any) {
+func (h *_Happy) PanicLoop(err any) {
 	switch err {
 	case nil:
 	case PanicGameEnd:

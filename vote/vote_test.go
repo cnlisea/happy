@@ -83,7 +83,9 @@ func TestVote_Deadline(t *testing.T) {
 	time.Sleep(3 * time.Second)
 	select {
 	case <-delayInstance.Done():
-		delayInstance.Handler()
+		delayInstance.Handler(func(err any) {
+
+		})
 	default:
 	}
 
@@ -103,21 +105,30 @@ func TestVote_DeadlinePass(t *testing.T) {
 	v.CallbackFail(func(ts int64) {
 		t.Log("vote fail")
 	})
+	v.CallbackAdd(func(ts time.Duration, deadlineTs int64, pass, fail bool, key interface{}, agree bool, ext map[string]any) {
+		t.Log(ts, deadlineTs, pass, fail, key, agree, ext)
+	})
 	delayInstance := delay.New()
 	v.Deadline(delayInstance, time.Second, true, false)
+
+	go func() {
+		v.Add(1, true, nil)
+		t.Log("vote 1")
+		v.Add(2, true, nil)
+		t.Log("vote 2")
+		v.Add(3, false, nil)
+		t.Log("vote 3")
+	}()
+
 	time.Sleep(time.Second)
 	select {
 	case <-delayInstance.Done():
-		delayInstance.Handler()
+		delayInstance.Handler(func(err any) {
+
+		})
 	default:
 	}
 
-	v.Add(1, true, nil)
-	t.Log("vote 1")
-	v.Add(2, true, nil)
-	t.Log("vote 2")
-	v.Add(3, false, nil)
-	t.Log("vote 3")
 }
 
 func TestVote_DeadlineFirst(t *testing.T) {
@@ -136,7 +147,9 @@ func TestVote_DeadlineFirst(t *testing.T) {
 	time.Sleep(time.Second)
 	select {
 	case <-delayInstance.Done():
-		delayInstance.Handler()
+		delayInstance.Handler(func(err any) {
+
+		})
 	default:
 	}
 	v.Add(2, true, nil)

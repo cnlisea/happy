@@ -35,7 +35,8 @@ func (h *_Happy) RoundBegin(resume bool, quick bool) {
 	if h.event != nil && h.event.RoundBegin != nil {
 		h.event.RoundBegin(h, h.curRound, h.game.RoundNum(), h.pMgr, h.extend)
 	}
-	if !resume && h.costMode == CostModeFirstRoundBegin || h.costMode == CostModeRoundBegin {
+	if !resume &&
+		((h.curRound == 1 && h.costMode == CostModeFirstRoundBegin) || h.costMode == CostModeRoundBegin) {
 		if h.event != nil && h.event.Cost != nil {
 			h.event.Cost(h, h.costMode, false, h.pMgr, h.extend)
 		}

@@ -65,13 +65,13 @@ func (d *Delay) QueueRangeDel(f func(unit *Unit) (bool, bool)) {
 	)
 	for e != nil {
 		nextE = e.Next()
+		frontDel = e == front
+		d.queue.Remove(e)
 		unit = e.Value.(*Unit)
 		con, del = f(unit)
-		if del {
-			if e == front {
-				frontDel = true
-			}
-			d.queue.Remove(e)
+		if !del {
+			frontDel = false
+			d.queue.InsertBefore(unit, nextE)
 		}
 		if !con {
 			break

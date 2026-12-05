@@ -161,6 +161,7 @@ func (h *_Happy) Init() error {
 		if h.event != nil && h.event.PlayerOp != nil {
 			h.event.PlayerOp(h, key, h.pMgr, h.CopyExtend(ext))
 		}
+		h.AutoPlayerDel(key)
 		if p.Op() {
 			h.AutoPlayer(key)
 		}
@@ -169,14 +170,9 @@ func (h *_Happy) Init() error {
 		if h.event != nil && h.event.PlayerAuto != nil {
 			h.event.PlayerAuto(h, key, h.pMgr, h.CopyExtend(ext))
 		}
+		h.AutoPlayerDel(key)
 		if p.Op() {
-			switch p.Auto() {
-			case true:
-				h.AutoPlayer(key)
-			default:
-				h.AutoPlayerDel(key)
-				h.AutoPlayer(key)
-			}
+			h.AutoPlayer(key)
 		}
 	})
 	h.pMgr.Watch(pmgr.WatchKindAutoOp, func(key interface{}, p *player.Player, ext map[string]any) {

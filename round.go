@@ -54,7 +54,7 @@ func (h *_Happy) RoundEnd() {
 		h.event.RoundEnd(h, h.curRound, h.game.RoundNum(), h.pMgr, h.extend)
 	}
 
-	if h.costMode == CostModeFirstRoundEnd || h.costMode == CostModeRoundEnd {
+	if (h.curRound == 1 && h.costMode == CostModeFirstRoundEnd) || h.costMode == CostModeRoundEnd {
 		if h.event != nil && h.event.Cost != nil {
 			h.event.Cost(h, h.costMode, false, h.pMgr, h.extend)
 		}

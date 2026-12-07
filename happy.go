@@ -159,7 +159,7 @@ func (h *_Happy) Init() error {
 	})
 	h.pMgr.Watch(pmgr.WatchKindOp, func(key interface{}, p *player.Player, ext map[string]any) {
 		if h.event != nil && h.event.PlayerOp != nil {
-			h.event.PlayerOp(h, key, h.pMgr, h.CopyExtend(ext))
+			h.event.PlayerOp(h, h.begin, key, h.pMgr, h.CopyExtend(ext))
 		}
 		h.AutoPlayerDel(key)
 		if p.Op() {
@@ -168,7 +168,7 @@ func (h *_Happy) Init() error {
 	})
 	h.pMgr.Watch(pmgr.WatchKindAuto, func(key interface{}, p *player.Player, ext map[string]any) {
 		if h.event != nil && h.event.PlayerAuto != nil {
-			h.event.PlayerAuto(h, key, h.pMgr, h.CopyExtend(ext))
+			h.event.PlayerAuto(h, h.begin, key, h.pMgr, h.CopyExtend(ext))
 		}
 		h.AutoPlayerDel(key)
 		if p.Op() {
@@ -177,19 +177,19 @@ func (h *_Happy) Init() error {
 	})
 	h.pMgr.Watch(pmgr.WatchKindAutoOp, func(key interface{}, p *player.Player, ext map[string]any) {
 		if h.event != nil && h.event.PlayerAutoOp != nil {
-			h.event.PlayerAutoOp(h, key, h.pMgr, ext)
+			h.event.PlayerAutoOp(h, h.begin, key, h.pMgr, ext)
 		}
 	})
 	h.pMgr.Watch(pmgr.WatchKindAutoReady, func(key interface{}, p *player.Player, ext map[string]any) {
 		if h.event != nil && h.event.PlayerAutoReady != nil {
 			ts, deadline := p.AutoReady()
-			h.event.PlayerAutoReady(h, key, h.pMgr, false, ts, deadline, ext)
+			h.event.PlayerAutoReady(h, h.begin, key, h.pMgr, false, ts, deadline, ext)
 		}
 	})
 	h.pMgr.Watch(pmgr.WatchKindAutoOpReady, func(key interface{}, p *player.Player, ext map[string]any) {
 		if h.event != nil && h.event.PlayerAutoReady != nil {
 			ts, deadline := p.AutoOpReady()
-			h.event.PlayerAutoReady(h, key, h.pMgr, true, ts, deadline, ext)
+			h.event.PlayerAutoReady(h, h.begin, key, h.pMgr, true, ts, deadline, ext)
 		}
 	})
 	h.pMgr.Watch(pmgr.WatchKindScore, func(key interface{}, p *player.Player, ext map[string]any) {

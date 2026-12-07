@@ -468,7 +468,7 @@ func Test_Happy_EventPlayerOp(t *testing.T) {
 	h := New(nil, new(GameBase), nil)
 	h.Heartbeat(3 * time.Second)
 	h.Event(&Event{
-		PlayerOp: func(h Happy, key interface{}, pMgr *pmgr.PMgr, extend map[string]interface{}) {
+		PlayerOp: func(h Happy, begin bool, key interface{}, pMgr *pmgr.PMgr, extend map[string]interface{}) {
 			t.Log("player op", key, pMgr.Get(key).Op(), pMgr.Len())
 		},
 		Finish: func(h Happy, begin bool, curRound, maxRound uint32, pMgr *pmgr.PMgr, disband bool, owner bool, extend map[string]interface{}) {
@@ -500,7 +500,7 @@ func Test_Happy_EventPlayerAuto(t *testing.T) {
 	h := New(nil, new(GameBase), nil)
 	h.Heartbeat(3 * time.Second)
 	h.Event(&Event{
-		PlayerAuto: func(h Happy, key interface{}, pMgr *pmgr.PMgr, extend map[string]interface{}) {
+		PlayerAuto: func(h Happy, begin bool, key interface{}, pMgr *pmgr.PMgr, extend map[string]interface{}) {
 			t.Log("player auto", key, pMgr.Get(key).Auto(), pMgr.Len())
 		},
 		Finish: func(h Happy, begin bool, curRound, maxRound uint32, pMgr *pmgr.PMgr, disband bool, owner bool, extend map[string]interface{}) {

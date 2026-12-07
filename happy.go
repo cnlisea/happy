@@ -83,7 +83,7 @@ func (h *_Happy) Resume(begin bool, curRound uint32, pMgr *pmgr.PMgr) {
 
 func (h *_Happy) Init() error {
 	h.auto = auto.New(h.delay, func(op bool) time.Duration {
-		a := h.game.Auto()
+		a := h.game.Auto(h.begin)
 		if a == nil {
 			return 0
 		}

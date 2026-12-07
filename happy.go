@@ -158,21 +158,21 @@ func (h *_Happy) Init() error {
 		}
 	})
 	h.pMgr.Watch(pmgr.WatchKindOp, func(key interface{}, p *player.Player, ext map[string]any) {
+		h.AutoPlayerDel(key)
+		if p.Op() {
+			h.AutoPlayer(key)
+		}
 		if h.event != nil && h.event.PlayerOp != nil {
 			h.event.PlayerOp(h, h.begin, key, h.pMgr, h.CopyExtend(ext))
 		}
-		h.AutoPlayerDel(key)
-		if p.Op() {
-			h.AutoPlayer(key)
-		}
 	})
 	h.pMgr.Watch(pmgr.WatchKindAuto, func(key interface{}, p *player.Player, ext map[string]any) {
-		if h.event != nil && h.event.PlayerAuto != nil {
-			h.event.PlayerAuto(h, h.begin, key, h.pMgr, h.CopyExtend(ext))
-		}
 		h.AutoPlayerDel(key)
 		if p.Op() {
 			h.AutoPlayer(key)
+		}
+		if h.event != nil && h.event.PlayerAuto != nil {
+			h.event.PlayerAuto(h, h.begin, key, h.pMgr, h.CopyExtend(ext))
 		}
 	})
 	h.pMgr.Watch(pmgr.WatchKindAutoOp, func(key interface{}, p *player.Player, ext map[string]any) {

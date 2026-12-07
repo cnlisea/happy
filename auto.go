@@ -1,7 +1,7 @@
 package happy
 
 func (h *_Happy) AutoPlayer(userKey interface{}) {
-	if h.game.Auto() == nil {
+	if h.game.Auto(h.begin) == nil {
 		return
 	}
 
@@ -18,10 +18,6 @@ func (h *_Happy) AutoPlayer(userKey interface{}) {
 }
 
 func (h *_Happy) AutoPlayerDel(userKey interface{}) {
-	if h.game.Auto() == nil {
-		return
-	}
-
 	p := h.pMgr.Get(userKey)
 	if p == nil {
 		return
@@ -35,10 +31,6 @@ func (h *_Happy) AutoPlayerDel(userKey interface{}) {
 }
 
 func (h *_Happy) AutoPlayerTs(userKey interface{}) (bool, bool, int64) {
-	if h.game.Auto() == nil {
-		return false, false, 0
-	}
-
 	p := h.pMgr.Get(userKey)
 	if p == nil {
 		return false, false, 0

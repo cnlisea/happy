@@ -8,9 +8,8 @@ import (
 )
 
 type GameAuto struct {
-	AutoTs    time.Duration
-	ReadyOpTs time.Duration
-	OpTs      time.Duration
+	AutoTs time.Duration
+	OpTs   time.Duration
 }
 
 type Game interface {
@@ -25,7 +24,7 @@ type Game interface {
 	Msg(begin bool, userKey interface{}, data interface{}, ext map[string]any)
 	Begin(quick bool, round, maxRound uint32)
 	End(round, maxRound uint32)
-	Auto() *GameAuto
+	Auto(begin bool) *GameAuto
 	Quick(num int) bool
 	QuickTs() time.Duration
 	View() bool

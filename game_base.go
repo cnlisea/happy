@@ -53,7 +53,7 @@ func (g *GameBase) GameEnd() {
 	panic(PanicGameEnd)
 }
 
-func (g *GameBase) Auto() *proxy.GameAuto {
+func (g *GameBase) Auto(begin bool) *proxy.GameAuto {
 	return nil
 }
 

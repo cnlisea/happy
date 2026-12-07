@@ -90,10 +90,7 @@ func (h *_Happy) Init() error {
 
 		ts := a.AutoTs
 		if op {
-			ts = a.ReadyOpTs
-			if h.begin {
-				ts = a.OpTs
-			}
+			ts = a.OpTs
 		}
 		return ts
 	})

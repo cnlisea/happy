@@ -49,14 +49,14 @@ func (a *Auto) Add(key interface{}, op bool) {
 				}
 			}
 			var exist bool
-			a.Range(func(auto *_AutoDelay) bool {
-				if auto.key == key && auto.Op {
+			a.Range(func(a *_AutoDelay) bool {
+				if a.key == auto.key && a.Op {
 					exist = true
 				}
 				return !exist
 			})
 			if !exist {
-				a.Add(key, true)
+				a.Add(auto.key, true)
 			}
 		}
 	}, &_AutoDelay{

@@ -100,6 +100,10 @@ func (h *_Happy) Init() error {
 			if p == nil {
 				return
 			}
+			if p.Auto() {
+				return
+			}
+
 			p.SetAutoReady(ts, deadlineTs, nil)
 		},
 		ReadyOp: func(key interface{}, ts time.Duration, deadlineTs int64) {
@@ -107,6 +111,11 @@ func (h *_Happy) Init() error {
 			if p == nil {
 				return
 			}
+
+			if !p.Auto() || !p.Op() {
+				return
+			}
+
 			p.SetAutoOpReady(ts, deadlineTs, nil)
 		},
 		Auto: func(ts int64, key interface{}) {
@@ -119,6 +128,7 @@ func (h *_Happy) Init() error {
 				return
 			}
 
+			p.SetAutoReady(0, 0, nil)
 			p.SetAutoTs(ts, nil)
 			p.SetAuto(true, nil)
 		},
@@ -132,6 +142,7 @@ func (h *_Happy) Init() error {
 				return
 			}
 
+			p.SetAutoOpReady(0, 0, nil)
 			p.SetAutoOp(ts, nil)
 			h.game.PlayerAuto(h.begin, key)
 			p.SetOp(false, nil)

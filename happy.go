@@ -105,10 +105,6 @@ func (h *_Happy) Init() error {
 			}
 
 			p.SetAutoReady(ts, deadlineTs, nil)
-			h.log.Debug("auto callback ready auto",
-				log.String("key", fmt.Sprintln(key)),
-				log.Int64("ts", int64(ts)),
-				log.Int64("deadline_ts", deadlineTs))
 		},
 		ReadyOp: func(key interface{}, ts time.Duration, deadlineTs int64) {
 			p := h.pMgr.Get(key)
@@ -121,10 +117,6 @@ func (h *_Happy) Init() error {
 			}
 
 			p.SetAutoOpReady(ts, deadlineTs, nil)
-			h.log.Debug("auto callback ready op",
-				log.String("key", fmt.Sprintln(key)),
-				log.Int64("ts", int64(ts)),
-				log.Int64("deadline_ts", deadlineTs))
 		},
 		Auto: func(ts int64, key interface{}) {
 			p := h.pMgr.Get(key)
@@ -139,9 +131,6 @@ func (h *_Happy) Init() error {
 			p.SetAutoReady(0, 0, nil)
 			p.SetAutoTs(ts, nil)
 			p.SetAuto(true, nil)
-			h.log.Debug("auto callback auto",
-				log.String("key", fmt.Sprintln(key)),
-				log.Int64("ts", int64(ts)))
 		},
 		Op: func(ts int64, key interface{}) {
 			p := h.pMgr.Get(key)
@@ -157,9 +146,6 @@ func (h *_Happy) Init() error {
 			p.SetAutoOp(ts, nil)
 			h.game.PlayerAuto(h.begin, key)
 			p.SetOp(false, nil)
-			h.log.Debug("auto callback op",
-				log.String("key", fmt.Sprintln(key)),
-				log.Int64("ts", int64(ts)))
 		},
 	})
 

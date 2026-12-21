@@ -50,25 +50,25 @@ func (h *_Happy) MsgQuickHandler(userKey interface{}, ext map[string]any) {
 			pass = h.plugin.QuickDeadlinePass(h.extend)
 		}
 		h.quickVote.Deadline(h.delay, h.game.QuickTs(), pass, true)
-		h.quickVote.CallbackPass(func(ts int64) {
+		h.quickVote.CallbackPass(func(deadline bool, ts int64) {
 			if h.event != nil && h.event.QuickPass != nil {
 				var op = make(map[interface{}]bool, h.quickVote.Num())
 				h.quickVote.Range(func(key interface{}, o bool) bool {
 					op[key] = o
 					return true
 				})
-				h.event.QuickPass(h, ts, h.pMgr, op, h.extend)
+				h.event.QuickPass(h, ts, deadline, h.pMgr, op, h.extend)
 			}
 			h.RoundBegin(false, true)
 		})
-		h.quickVote.CallbackFail(func(ts int64) {
+		h.quickVote.CallbackFail(func(deadline bool, ts int64) {
 			if h.event != nil && h.event.QuickFail != nil {
 				var op = make(map[interface{}]bool, h.quickVote.Num())
 				h.quickVote.Range(func(key interface{}, o bool) bool {
 					op[key] = o
 					return true
 				})
-				h.event.QuickFail(h, ts, h.pMgr, op, h.extend)
+				h.event.QuickFail(h, ts, deadline, h.pMgr, op, h.extend)
 			}
 		})
 		h.quickVote.CallbackAdd(func(ts time.Duration, deadlineTs int64, pass, fail bool, key interface{}, agree bool, ext map[string]any) {

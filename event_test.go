@@ -904,10 +904,10 @@ func Test_Happy_EventDisband(t *testing.T) {
 		DisbandReject: func(h Happy, ts time.Duration, deadlineTs int64, p, f bool, userKey interface{}, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
 			t.Log("disband reject", ts, deadlineTs, userKey, pMgr.Len(), op)
 		},
-		DisbandPass: func(h Happy, deadlineTs int64, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
+		DisbandPass: func(h Happy, deadlineTs int64, deadline bool, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
 			t.Log("disband pass", deadlineTs, pMgr.Len(), op)
 		},
-		DisbandFail: func(h Happy, deadlineTs int64, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
+		DisbandFail: func(h Happy, deadlineTs int64, deadline bool, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
 			t.Log("disband fail", deadlineTs, pMgr.Len(), op)
 		},
 	})
@@ -984,10 +984,10 @@ func Test_Happy_EventQuick(t *testing.T) {
 		QuickReject: func(h Happy, ts time.Duration, deadlineTs int64, p, f bool, userKey interface{}, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
 			t.Log("quick reject", ts, deadlineTs, userKey, pMgr.Len(), op)
 		},
-		QuickPass: func(h Happy, deadlineTs int64, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
+		QuickPass: func(h Happy, deadlineTs int64, deadline bool, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
 			t.Log("quick pass", deadlineTs, pMgr.Len(), op)
 		},
-		QuickFail: func(h Happy, deadlineTs int64, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
+		QuickFail: func(h Happy, deadlineTs int64, deadline bool, pMgr *pmgr.PMgr, op map[interface{}]bool, extend map[string]interface{}) {
 			t.Log("quick fail", deadlineTs, pMgr.Len(), op)
 		},
 		Finish: func(h Happy, begin bool, curRound, maxRound uint32, pMgr *pmgr.PMgr, disband bool, owner bool, extend map[string]interface{}) {

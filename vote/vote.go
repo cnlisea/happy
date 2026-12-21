@@ -12,8 +12,8 @@ type Vote struct {
 	full    bool
 	fullEnd bool
 
-	passFn   []func(ts int64)
-	failFn   []func(ts int64)
+	passFn   []func(deadline bool, ts int64)
+	failFn   []func(deadline bool, ts int64)
 	cancelFn []func(ts int64)
 	addFn    []func(ts time.Duration, deadlineTs int64, pass, fail bool, key interface{}, agree bool, ext map[string]any)
 
@@ -53,11 +53,11 @@ func (v *Vote) FullEnd() {
 	v.fullEnd = true
 }
 
-func (v *Vote) CallbackPass(f ...func(ts int64)) {
+func (v *Vote) CallbackPass(f ...func(deadline bool, ts int64)) {
 	v.passFn = f
 }
 
-func (v *Vote) CallbackFail(f ...func(ts int64)) {
+func (v *Vote) CallbackFail(f ...func(deadline bool, ts int64)) {
 	v.failFn = f
 }
 
@@ -172,11 +172,11 @@ func (v *Vote) Full(deadline bool, ts int64) {
 	switch {
 	case agreeLen == fullAgreeLen, deadline && v.deadlinePass:
 		for i := range v.passFn {
-			v.passFn[i](ts)
+			v.passFn[i](deadline, ts)
 		}
 	default:
 		for i := range v.failFn {
-			v.failFn[i](ts)
+			v.failFn[i](deadline, ts)
 		}
 	}
 }

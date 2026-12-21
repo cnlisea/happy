@@ -9,10 +9,10 @@ import (
 
 func TestVote_FullAgree(t *testing.T) {
 	v := New(2, 2)
-	v.CallbackPass(func(ts int64) {
+	v.CallbackPass(func(deadline bool, ts int64) {
 		t.Log("vote pass")
 	})
-	v.CallbackFail(func(ts int64) {
+	v.CallbackFail(func(deadline bool, ts int64) {
 		t.Log("vote fail")
 	})
 
@@ -24,10 +24,10 @@ func TestVote_FullAgree(t *testing.T) {
 
 func TestVote_OneFail(t *testing.T) {
 	v := New(2, 2)
-	v.CallbackPass(func(ts int64) {
+	v.CallbackPass(func(deadline bool, ts int64) {
 		t.Log("vote pass")
 	})
-	v.CallbackFail(func(ts int64) {
+	v.CallbackFail(func(deadline bool, ts int64) {
 		t.Log("vote fail")
 	})
 
@@ -37,10 +37,10 @@ func TestVote_OneFail(t *testing.T) {
 
 func TestVote_ManyAgree(t *testing.T) {
 	v := New(2, 3)
-	v.CallbackPass(func(ts int64) {
+	v.CallbackPass(func(deadline bool, ts int64) {
 		t.Log("vote pass")
 	})
-	v.CallbackFail(func(ts int64) {
+	v.CallbackFail(func(deadline bool, ts int64) {
 		t.Log("vote fail")
 	})
 
@@ -54,10 +54,10 @@ func TestVote_ManyAgree(t *testing.T) {
 
 func TestVote_FullEnd(t *testing.T) {
 	v := New(2, 3)
-	v.CallbackPass(func(ts int64) {
+	v.CallbackPass(func(deadline bool, ts int64) {
 		t.Log("vote pass")
 	})
-	v.CallbackFail(func(ts int64) {
+	v.CallbackFail(func(deadline bool, ts int64) {
 		t.Log("vote fail")
 	})
 	v.FullEnd()
@@ -72,10 +72,10 @@ func TestVote_FullEnd(t *testing.T) {
 
 func TestVote_Deadline(t *testing.T) {
 	v := New(2, 3)
-	v.CallbackPass(func(ts int64) {
+	v.CallbackPass(func(deadline bool, ts int64) {
 		t.Log("vote pass")
 	})
-	v.CallbackFail(func(ts int64) {
+	v.CallbackFail(func(deadline bool, ts int64) {
 		t.Log("vote fail")
 	})
 	delayInstance := delay.New()
@@ -99,10 +99,10 @@ func TestVote_Deadline(t *testing.T) {
 
 func TestVote_DeadlinePass(t *testing.T) {
 	v := New(2, 3)
-	v.CallbackPass(func(ts int64) {
+	v.CallbackPass(func(deadline bool, ts int64) {
 		t.Log("vote pass")
 	})
-	v.CallbackFail(func(ts int64) {
+	v.CallbackFail(func(deadline bool, ts int64) {
 		t.Log("vote fail")
 	})
 	v.CallbackAdd(func(ts time.Duration, deadlineTs int64, pass, fail bool, key interface{}, agree bool, ext map[string]any) {
@@ -133,10 +133,10 @@ func TestVote_DeadlinePass(t *testing.T) {
 
 func TestVote_DeadlineFirst(t *testing.T) {
 	v := New(2, 3)
-	v.CallbackPass(func(ts int64) {
+	v.CallbackPass(func(deadline bool, ts int64) {
 		t.Log("vote pass")
 	})
-	v.CallbackFail(func(ts int64) {
+	v.CallbackFail(func(deadline bool, ts int64) {
 		t.Log("vote fail")
 	})
 	delayInstance := delay.New()

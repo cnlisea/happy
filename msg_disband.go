@@ -33,25 +33,25 @@ func (h *_Happy) MsgDisbandHandler(userKey interface{}, ext map[string]any) {
 			pass = h.plugin.DisbandDeadlinePass(h.extend)
 		}
 		h.disbandVote.Deadline(h.delay, h.game.DisbandTs(), pass, true)
-		h.disbandVote.CallbackPass(func(ts int64) {
+		h.disbandVote.CallbackPass(func(deadline bool, ts int64) {
 			if h.event != nil && h.event.DisbandPass != nil {
 				var op = make(map[interface{}]bool, h.disbandVote.Num())
 				h.disbandVote.Range(func(key interface{}, o bool) bool {
 					op[key] = o
 					return true
 				})
-				h.event.DisbandPass(h, ts, h.pMgr, op, h.extend)
+				h.event.DisbandPass(h, ts, deadline, h.pMgr, op, h.extend)
 			}
 			h.Finish(true, false, nil)
 		})
-		h.disbandVote.CallbackFail(func(ts int64) {
+		h.disbandVote.CallbackFail(func(deadline bool, ts int64) {
 			if h.event != nil && h.event.DisbandFail != nil {
 				var op = make(map[interface{}]bool, h.disbandVote.Num())
 				h.disbandVote.Range(func(key interface{}, o bool) bool {
 					op[key] = o
 					return true
 				})
-				h.event.DisbandFail(h, ts, h.pMgr, op, h.extend)
+				h.event.DisbandFail(h, ts, deadline, h.pMgr, op, h.extend)
 			}
 		})
 		h.disbandVote.CallbackAdd(func(ts time.Duration, deadlineTs int64, pass, fail bool, key interface{}, agree bool, ext map[string]any) {

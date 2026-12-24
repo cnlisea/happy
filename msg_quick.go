@@ -82,9 +82,9 @@ func (h *_Happy) MsgQuickHandler(userKey interface{}, ext map[string]any) {
 			})
 			switch agree {
 			case true:
-				h.event.QuickAgree(h, ts, deadlineTs, pass, fail, userKey, h.pMgr, op, h.CopyExtend(ext))
+				h.event.QuickAgree(h, ts, deadlineTs, pass, fail, key, h.pMgr, op, h.CopyExtend(ext))
 			default:
-				h.event.QuickReject(h, ts, deadlineTs, pass, fail, userKey, h.pMgr, op, h.CopyExtend(ext))
+				h.event.QuickReject(h, ts, deadlineTs, pass, fail, key, h.pMgr, op, h.CopyExtend(ext))
 			}
 		})
 	}

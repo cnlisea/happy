@@ -144,8 +144,8 @@ func (h *_Happy) Init() error {
 
 			p.SetAutoOpReady(0, 0, nil)
 			p.SetAutoOp(ts, nil)
-			h.game.PlayerAuto(h.begin, key)
 			p.SetOp(false, nil)
+			h.game.PlayerAuto(h.begin, key)
 		},
 	})
 
